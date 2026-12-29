@@ -1,0 +1,125 @@
+{
+  "raw_shapes": {
+    "products": [
+      12,
+      4
+    ],
+    "orders": [
+      5015,
+      8
+    ],
+    "reviews": [
+      1200,
+      3
+    ]
+  },
+  "missing_values_raw": {
+    "products": {
+      "product_id": 0,
+      "product_name": 0,
+      "category": 0,
+      "price_pkr": 0
+    },
+    "orders": {
+      "order_id": 0,
+      "order_date": 0,
+      "city": 0,
+      "product_id": 0,
+      "units": 0,
+      "discount_pct": 0,
+      "channel": 0,
+      "status": 0
+    },
+    "reviews": {
+      "review_id": 0,
+      "order_id": 0,
+      "review_text": 0
+    }
+  },
+  "optional_files_present": {
+    "examples_csv": false
+  },
+  "cleaning_decisions": [
+    "Removed 15 exact duplicate order record(s) matching duplicate order_id keys (IDs: [107, 229, 590, 706, 795, 916, 1056, 1502, 1601, 2414, 2465, 2469, 2587, 2654, 3022]; statuses: {'Completed': 14, 'Returned': 1}).",
+    "Joined orders with products on product_id (many-to-one validated); computed Gross Revenue, Discount Amount, Revenue After Discount, and status-adjusted Realized Revenue.",
+    "Verified all 1200 reviews reference valid orders (statuses: {'Completed': 1200}) and all 5000 orders reference valid product IDs.",
+    "Note: examples.csv and README.txt were not present in the uploaded archive; review classification uses a documented hybrid prototype-TF-IDF + rule-based pipeline."
+  ],
+  "anomalies": {
+    "products_duplicate_ids": 0,
+    "products_invalid_rows": 0,
+    "orders_exact_duplicates_removed": 15,
+    "orders_duplicate_ids": [
+      107,
+      229,
+      590,
+      706,
+      795,
+      916,
+      1056,
+      1502,
+      1601,
+      2414,
+      2465,
+      2469,
+      2587,
+      2654,
+      3022
+    ],
+    "orders_duplicate_status_breakdown": {
+      "Completed": 14,
+      "Returned": 1
+    },
+    "orders_conflicting_duplicate_ids": [],
+    "orders_invalid_dates": 0,
+    "orders_invalid_units": 0,
+    "orders_invalid_discounts": 0,
+    "orders_invalid_status": 0,
+    "orders_orphan_product_ids": 0,
+    "reviews_duplicate_ids": 0,
+    "reviews_empty_text": 0,
+    "reviews_orphan_order_ids": 0,
+    "reviews_unique_texts": 25
+  },
+  "reviewed_order_statuses": {
+    "Completed": 1200
+  },
+  "clean_shapes": {
+    "products": [
+      12,
+      5
+    ],
+    "orders": [
+      5000,
+      8
+    ],
+    "reviews": [
+      1200,
+      3
+    ],
+    "orders_enriched": [
+      5000,
+      19
+    ]
+  },
+  "date_range": {
+    "min_date": "2026-01-01",
+    "max_date": "2026-06-30",
+    "unique_days": 181,
+    "months": [
+      "2026-01",
+      "2026-02",
+      "2026-03",
+      "2026-04",
+      "2026-05",
+      "2026-06"
+    ]
+  },
+  "revenue_assumptions": {
+    "Completed": "Included in Realized Gross & Realized Net Revenue.",
+    "Cancelled": "Excluded from Realized Revenue (tracked separately as cancelled order value).",
+    "Returned": "Excluded from Realized Revenue to avoid overstating net sales (tracked separately as returned order value).",
+    "formula_gross": "Gross Revenue = Product Price (PKR) * Units",
+    "formula_net": "Revenue After Discount = Gross Revenue * (1 - Discount Percentage / 100)"
+  }
+}

@@ -1,0 +1,13 @@
+product_id,product_name,category,price_pkr,warranty_months
+1,Fan,Cooling,8500.0,12
+2,Cooler,Cooling,23500.0,12
+3,Blender,Kitchen,6400.0,12
+4,Kettle,Kitchen,4100.0,12
+5,Air Fryer,Kitchen,17200.0,12
+6,Speaker,Audio,5600.0,6
+7,Earbuds,Audio,3700.0,6
+8,Headphones,Audio,8900.0,6
+9,Lamp,Office,3200.0,12
+10,Mouse,Office,2300.0,12
+11,Keyboard,Office,4800.0,12
+12,Webcam,Office,7300.0,12
