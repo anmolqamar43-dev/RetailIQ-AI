@@ -29,5 +29,7 @@ jobs:
           pip install pytest
 
       - name: Run Automated Tests
+        env:
+          PYTHONPATH: .
         run: |
-          pytest -v tests/test_system.py
+          python -m pytest -v tests/test_system.py
