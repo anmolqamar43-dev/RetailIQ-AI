@@ -119,3 +119,7 @@ Embedding backend priority:
 ## Running Without an LLM API Key
 
 All analytics, review classification, ChromaDB vector retrieval, source citations, insufficient-information refusal, and multi-agent workflows work **100% locally** without any API key using deterministic evidence-grounded synthesis. Setting `GEMINI_API_KEY` or `OPENAI_API_KEY` in `.env` enables optional generative natural-language polishing on top of the exact same grounded context and data.
+
+
+### Deployment Status
+Live application deployed on Streamlit Community Cloud.
