@@ -887,7 +887,7 @@ elif page == "Multi-Agent Assistant":
         "Analyze customer complaints and recommend improvements based on company policies.",
     ]
 
-    with st.expander("✨ Suggested Hackathon Demo Questions", expanded=True):
+    with st.expander("✨ Suggested Questions", expanded=True):
         cols = st.columns(2)
         pending_q = None
         for idx, sq in enumerate(suggested):
@@ -909,7 +909,7 @@ elif page == "Multi-Agent Assistant":
         render_empty_state(
             "🤖",
             "Start a Conversation with Your AI Team",
-            "Pick any suggested hackathon question above or type your own query below to watch the five specialized agents collaborate in real time.",
+            "Pick any suggested question above or type your own query below to watch the five specialized agents collaborate in real time.",
         )
 
     for turn in st.session_state.ma_history:
